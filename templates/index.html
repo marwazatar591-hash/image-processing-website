@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Processing Website</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .operations {
+            display: grid;
+            grid-template-columns: repeat(3, 200px);
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #ff7f50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        input[type="submit"]:hover {
+            background-color: #ff6347;
+        }
+        img {
+            margin: 10px;
+            border: 3px solid #fff;
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+        }
+        hr {
+            margin: 40px 0;
+            border: 2px solid #fff;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Image Processing Website</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required><br><br>
+
+    <div class="operations">
+        <label><input type="checkbox" name="operations" value="grayscale"> Grayscale</label>
+        <label><input type="checkbox" name="operations" value="flip"> Flip Horizontal</label>
+        <label><input type="checkbox" name="operations" value="flip_v"> Flip Vertical</label>
+        <label><input type="checkbox" name="operations" value="blur"> Gaussian Blur</label>
+        <label><input type="checkbox" name="operations" value="median_blur"> Median Blur</label>
+        <label><input type="checkbox" name="operations" value="edges"> Edge Detection</label>
+        <label><input type="checkbox" name="operations" value="rotate_90"> Rotate 90</label>
+        <label><input type="checkbox" name="operations" value="rotate_180"> Rotate 180</label>
+        <label><input type="checkbox" name="operations" value="brightness"> Brightness Adjust</label>
+        <label><input type="checkbox" name="operations" value="contrast"> Contrast Adjust</label>
+        <label><input type="checkbox" name="operations" value="sharpen"> Sharpen</label>
+        <label><input type="checkbox" name="operations" value="resize"> Resize</label>
+        <label><input type="checkbox" name="operations" value="crop"> Crop</label>
+        <label><input type="checkbox" name="operations" value="invert"> Invert Colors</label>
+        <label><input type="checkbox" name="operations" value="sepia"> Sepia</label>
+        <label><input type="checkbox" name="operations" value="cartoon"> Cartoon</label>
+    </div>
+
+    <input type="submit" value="Process Image">
+</form>
+
+{% if original %}
+<hr>
+<h3>Original Image</h3>
+<img src="{{ original }}" alt="Original Image">
+
+<h3>Processed Image</h3>
+<img src="{{ processed }}" alt="Processed Image">
+{% endif %}
+
+</body>
+</html>
